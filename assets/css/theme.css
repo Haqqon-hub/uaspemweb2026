@@ -1,0 +1,74 @@
+/* assets/css/theme.css : muat SETELAH bootstrap.min.css */
+@font-face{font-family:'Inter';src:url('../fonts/InterVariable.woff2') format('woff2');font-weight:100 900;font-display:swap;}
+:root{
+  --u-primary:#B9F27C; --u-primary-hover:#A5E85F; --u-primary-dark:#285C36;
+  --u-bg:#F7F8F1; --u-surface:#FFFFFF; --u-ink:#171717; --u-muted:#666B63;
+  --u-line:#D8DCD2; --u-warning:#F6C85F; --u-danger:#F28B82;
+  --bs-body-bg:#F7F8F1; --bs-body-color:#171717;
+  --bs-body-font-family:'Inter',Arial,sans-serif; --bs-body-font-size:.9375rem;
+  --bs-link-color:#285C36; --bs-link-color-rgb:40,92,54; --bs-link-hover-color:#171717;
+}
+h1,h2{font-weight:800;} h3,h4,h5{font-weight:700;}
+.container{max-width:1200px;}
+.form-narrow{max-width:640px;margin-inline:auto;}
+
+/* Tombol */
+.btn{border:2px solid var(--u-ink);border-radius:4px;font-weight:700;padding:10px 20px;}
+.btn:focus-visible{outline:2px solid var(--u-primary-dark);outline-offset:2px;}
+.btn-primary,.btn-danger{
+  --bs-btn-color:#171717; --bs-btn-hover-color:#171717; --bs-btn-active-color:#171717;
+  --bs-btn-disabled-color:#171717; box-shadow:4px 4px 0 var(--u-ink);
+}
+.btn-primary{
+  --bs-btn-bg:#B9F27C; --bs-btn-border-color:#171717;
+  --bs-btn-hover-bg:#A5E85F; --bs-btn-hover-border-color:#171717;
+  --bs-btn-active-bg:#A5E85F; --bs-btn-active-border-color:#171717;
+  --bs-btn-disabled-bg:#B9F27C; --bs-btn-disabled-border-color:#171717;
+}
+.btn-danger{
+  --bs-btn-bg:#F28B82; --bs-btn-border-color:#171717;
+  --bs-btn-hover-bg:#EE7268; --bs-btn-hover-border-color:#171717;
+  --bs-btn-active-bg:#EE7268; --bs-btn-active-border-color:#171717;
+}
+.btn-primary:active,.btn-danger:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--u-ink)!important;}
+.btn-secondary{
+  --bs-btn-color:#171717; --bs-btn-bg:#FFFFFF; --bs-btn-border-color:#171717;
+  --bs-btn-hover-color:#171717; --bs-btn-hover-bg:#F7F8F1; --bs-btn-hover-border-color:#171717;
+  --bs-btn-active-color:#171717; --bs-btn-active-bg:#F7F8F1; --bs-btn-active-border-color:#171717;
+}
+
+/* Kartu, formulir, tabel */
+.card-neo{background:var(--u-surface);border:2px solid var(--u-ink);border-radius:6px;
+  box-shadow:4px 4px 0 var(--u-ink);padding:20px;}
+.form-label{font-size:.875rem;font-weight:600;}
+.form-control,.form-select{border:2px solid var(--u-ink);border-radius:4px;min-height:44px;background-color:#fff;}
+.form-control:focus,.form-select:focus{border-color:var(--u-ink);box-shadow:none;
+  outline:2px solid var(--u-primary-dark);outline-offset:2px;}
+.form-control.is-invalid,.form-select.is-invalid{border-color:var(--u-danger);}
+.table-wrap{border:2px solid var(--u-ink);border-radius:6px;background:var(--u-surface);overflow-x:auto;}
+.table-wrap .table{margin:0;}
+.table-wrap thead th{--bs-table-bg:#F7F8F1;border-bottom:2px solid var(--u-ink);font-size:.8125rem;}
+.table-wrap td{height:48px;vertical-align:middle;border-color:var(--u-line);}
+.angka{font-variant-numeric:tabular-nums;}
+
+/* Badge status: selalu berisi teks */
+.badge-status{display:inline-block;border:1.5px solid var(--u-ink);border-radius:4px;
+  padding:4px 10px;font-size:.75rem;font-weight:600;color:var(--u-ink);white-space:nowrap;}
+.badge-ok{background:var(--u-primary);} .badge-wait{background:var(--u-warning);}
+.badge-no{background:var(--u-danger);}   .badge-plain{background:var(--u-surface);}
+
+/* Navigasi */
+.navbar-neo{background:var(--u-surface);border-bottom:2px solid var(--u-ink);}
+.navbar-neo .nav-link{color:var(--u-ink);font-weight:600;border:2px solid transparent;border-radius:4px;}
+.navbar-neo .nav-link.active{background:var(--u-primary);border-color:var(--u-ink);}
+.sidebar{width:240px;flex-shrink:0;min-height:100vh;background:var(--u-surface);
+  border-right:2px solid var(--u-ink);}
+@media (max-width:767.98px){ .sidebar{width:100%;min-height:0;border-right:0;border-bottom:2px solid var(--u-ink);} }
+
+/* Cetak invoice & laporan */
+@media print{
+  .no-print,.navbar,.sidebar{display:none!important;}
+  body{background:#fff;}
+  .card-neo{box-shadow:none;}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+}
