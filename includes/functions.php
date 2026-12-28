@@ -123,6 +123,39 @@ if (!function_exists('badge_pembayaran')) {
     }
 }
 
+// ---- Format tanggal Indonesia: 24 Desember 2026 ----
+if (!function_exists('format_tanggal')) {
+    function format_tanggal(?string $tgl): string {
+        if (!$tgl) {
+            return '-';
+        }
+        $bulan = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli',
+                  'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        $d = new DateTime($tgl);
+        return $d->format('j') . ' ' . $bulan[(int) $d->format('n')] . ' ' . $d->format('Y');
+    }
+}
+
+// ---- Layout publik/pelanggan dengan fallback ----
+if (!function_exists('render_page_header')) {
+    function render_page_header(string $pageTitle, string $activeMenu = ''): void {
+        if (file_exists(__DIR__ . '/header.php')) {
+            require __DIR__ . '/header.php';
+        } else {
+            render_fallback_header($pageTitle);
+        }
+    }
+}
+if (!function_exists('render_page_footer')) {
+    function render_page_footer(): void {
+        if (file_exists(__DIR__ . '/footer.php')) {
+            require __DIR__ . '/footer.php';
+        } else {
+            render_fallback_footer();
+        }
+    }
+}
+
 // ---- Unggah foto kendaraan ----
 function simpan_foto(array $file): string {
     $errCode = $file['error'] ?? UPLOAD_ERR_NO_FILE;
