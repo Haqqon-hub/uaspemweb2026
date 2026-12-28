@@ -22,12 +22,12 @@ $profil = $q->fetch() ?: ['nama' => '', 'telepon' => ''];
 $d = $_SESSION['draft'] ?? [];
 $pakaiDraf = ($d['jenis'] ?? '') === 'rental' && (int) ($d['kendaraan_id'] ?? 0) === $kId;
 $v = [
-    'mulai'    => $pakaiDraf ? $d['tgl_mulai'] : '',
-    'selesai'  => $pakaiDraf ? $d['tgl_selesai'] : '',
+    'mulai'     => $pakaiDraf ? $d['tgl_mulai'] : '',
+    'selesai'   => $pakaiDraf ? $d['tgl_selesai'] : '',
     'keperluan' => $pakaiDraf ? (string) $d['keperluan'] : '',
-    'nama'     => $pakaiDraf ? $d['nama_pemesan'] : $profil['nama'],
-    'telepon'  => $pakaiDraf ? $d['telepon'] : $profil['telepon'],
-    'catatan'  => $pakaiDraf ? (string) $d['catatan'] : '',
+    'nama'      => $pakaiDraf ? $d['nama_pemesan'] : $profil['nama'],
+    'telepon'   => $pakaiDraf ? $d['telepon'] : $profil['telepon'],
+    'catatan'   => $pakaiDraf ? (string) $d['catatan'] : '',
 ];
 $err = [];
 
@@ -168,7 +168,7 @@ require __DIR__ . '/../includes/header.php';
         <?php if (isset($err['catatan'])): ?><div class="invalid-feedback"><?= e($err['catatan']) ?></div><?php endif; ?>
       </div>
 
-      <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-3 border-top">
         <div>
           <div class="small text-secondary">Estimasi biaya (<span id="durasi">1</span> hari)</div>
           <div class="fw-bold fs-5 angka" id="estimasi"><?= rupiah($k['tarif_per_hari']) ?></div>

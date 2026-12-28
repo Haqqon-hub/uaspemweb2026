@@ -26,12 +26,12 @@ $profil = $q->fetch() ?: ['nama' => '', 'telepon' => ''];
 $d = $_SESSION['draft'] ?? [];
 $pakaiDraf = ($d['jenis'] ?? '') === 'travel' && (int) ($d['rute_id'] ?? 0) === $ruteId;
 $v = [
-    'tanggal'  => $pakaiDraf ? $d['tgl_mulai'] : '',
+    'tanggal'   => $pakaiDraf ? $d['tgl_mulai'] : '',
     'jadwal_id' => $pakaiDraf ? (int) $d['jadwal_id'] : 0,
-    'jumlah'   => $pakaiDraf ? (int) $d['jumlah_penumpang'] : 1,
-    'nama'     => $pakaiDraf ? $d['nama_pemesan'] : $profil['nama'],
-    'telepon'  => $pakaiDraf ? $d['telepon'] : $profil['telepon'],
-    'catatan'  => $pakaiDraf ? (string) $d['catatan'] : '',
+    'jumlah'    => $pakaiDraf ? (int) $d['jumlah_penumpang'] : 1,
+    'nama'      => $pakaiDraf ? $d['nama_pemesan'] : $profil['nama'],
+    'telepon'   => $pakaiDraf ? $d['telepon'] : $profil['telepon'],
+    'catatan'   => $pakaiDraf ? (string) $d['catatan'] : '',
 ];
 $err = [];
 
@@ -80,12 +80,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Penumpang
     if ($v['jumlah'] < 1) {
         $err['jumlah'] = 'Jumlah penumpang minimal 1.';
-    } elseif (!isset($err['tanggal'], $err['jadwal_id'])) {
-        if (!isset($err['tanggal']) && $jamPilih !== null) {
-            $sisa = sisa_kursi($pdo, $v['jadwal_id'], $v['tanggal']);
-            if ($v['jumlah'] > $sisa) {
-                $err['jumlah'] = 'Sisa kursi pada jadwal ini: ' . max(0, $sisa) . '.';
-            }
+    } elseif (!isset($err['tanggal']) && !isset($err['jadwal_id'])) {
+        $sisa = sisa_kursi($pdo, $v['jadwal_id'], $v['tanggal']);
+        if ($v['jumlah'] > $sisa) {
+            $err['jumlah'] = 'Sisa kursi pada jadwal ini: ' . max(0, $sisa) . '.';
         }
     }
 
@@ -186,7 +184,7 @@ require __DIR__ . '/../includes/header.php';
         <?php if (isset($err['catatan'])): ?><div class="invalid-feedback"><?= e($err['catatan']) ?></div><?php endif; ?>
       </div>
 
-      <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-3 border-top">
         <div>
           <div class="small text-secondary">Estimasi biaya</div>
           <div class="fw-bold fs-5 angka" id="estimasi"><?= rupiah($rute['tarif']) ?></div>

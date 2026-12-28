@@ -243,7 +243,7 @@ require __DIR__ . '/../includes/header.php';
           Pesanan akan diperiksa Admin lebih dulu. Instruksi pembayaran muncul setelah pesanan dikonfirmasi.
         </p>
 
-        <form method="post" class="d-flex justify-content-between align-items-center">
+        <form method="post" class="d-flex flex-wrap justify-content-between align-items-center gap-2">
           <?= csrf_field() ?>
           <a href="<?= e($p['url_ubah']) ?>" class="btn btn-secondary">Ubah data</a>
           <button type="submit" class="btn btn-primary">Kirim pemesanan</button>
