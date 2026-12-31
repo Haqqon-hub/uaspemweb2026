@@ -1,0 +1,6 @@
+# Konfigurasi rahasia produksi (jangan pernah di-push ke GitHub)
+includes/config.prod.php
+
+# File sampah OS / editor
+.DS_Store
+Thumbs.db
